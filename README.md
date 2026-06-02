@@ -36,7 +36,7 @@ The data exists — but scattered across one-off forum posts, a German Google Do
 - [`data/models.json`](data/models.json) — the full structured dataset (each field: `{ value, source: { title, url, date } }`).
 - [`data/models.csv`](data/models.csv) — flattened, one row per model, with a source URL column per field.
 
-30 models across N100/N150 new-wave mini-PCs, multi-NIC router boards (CWWK/Topton), virtualization SFF (MS-01), AMD Ryzen mini-PCs, Intel NUCs, used enterprise 1L (Lenovo Tiny / Dell OptiPlex Micro / HP EliteDesk Mini), and a tower-server reference point.
+51 models across N100/N150 new-wave mini-PCs, multi-NIC router boards (CWWK/Topton), virtualization SFF (MS-01), AMD Ryzen mini-PCs, Intel NUCs, used enterprise 1L (Lenovo Tiny / Dell OptiPlex Micro / HP EliteDesk Mini), and a tower-server reference point.
 
 ## Methodology
 

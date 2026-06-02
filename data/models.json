@@ -15,13 +15,55 @@
       "tier": "virt-sff",
       "price_band": "$600–800 (barebones)",
       "release": "2024",
-      "idle_watts": { "value": "~13 W bare-metal idle (Ubuntu 24.04, 64 GB DDR5, 1 NVMe, unoptimised); ~13–35 W in production with several VMs; ~52 W average measured over a week with a full VM stack", "measured": true, "method": "Wall meter (bare metal) + smartplug/Home-Assistant week average", "source": { "title": "Minisforum MS-01 Power Use — scottstuff.net", "url": "https://scottstuff.net/posts/2025/01/08/minisforum-ms01-power/", "date": "2025-01-08" } },
-      "ecc": { "value": "No (consumer DDR5 SODIMM, non-ECC)", "source": { "title": "Minisforum MS-01 product page", "url": "https://minisforumpc.eu/products/ms-01", "date": "2024" } },
-      "nic": { "value": "2× 10GbE SFP+ (Intel X710) + 2× 2.5GbE Intel i226-V", "chipset_rating": "solid", "source": { "title": "Minisforum MS-01 Proxmox review — jdhodges.com", "url": "https://www.jdhodges.com/blog/minisforum-ms-01-proxmox-review/", "date": "2024" } },
-      "ram_ceiling": { "value": "96 GB (2× DDR5 SODIMM)", "source": { "title": "Minisforum MS-01 Proxmox 96GB build — jdhodges.com", "url": "https://www.jdhodges.com/blog/minisforum-ms-01-proxmox-review/", "date": "2024" } },
-      "passthrough": { "value": "IOMMU initialises cleanly (DMAR enabled). iGPU (Iris Xe) FULL passthrough is notoriously hard — one owner spent ~24h with no success; the iGPU appears as multiple functions. SR-IOV vGPU (up to 7 instances) is the reliable route for Plex/Jellyfin transcode. PCIe slot + NICs pass through fine.", "rating": "tricky", "source": { "title": "MS-01 i9-13900H Xe iGPU full passthrough — Proxmox forum #146487", "url": "https://forum.proxmox.com/threads/ms-01-i9-13900h-xe-igpu-full-passthrouh.146487/", "date": "2024" } },
+      "idle_watts": {
+        "value": "~13 W bare-metal idle (Ubuntu 24.04, 64 GB DDR5, 1 NVMe, unoptimised); ~13–35 W in production with several VMs; ~52 W average measured over a week with a full VM stack",
+        "measured": true,
+        "method": "Wall meter (bare metal) + smartplug/Home-Assistant week average",
+        "source": {
+          "title": "Minisforum MS-01 Power Use — scottstuff.net",
+          "url": "https://scottstuff.net/posts/2025/01/08/minisforum-ms01-power/",
+          "date": "2025-01-08"
+        }
+      },
+      "ecc": {
+        "value": "No (consumer DDR5 SODIMM, non-ECC)",
+        "source": {
+          "title": "Minisforum MS-01 product page",
+          "url": "https://minisforumpc.eu/products/ms-01",
+          "date": "2024"
+        }
+      },
+      "nic": {
+        "value": "2× 10GbE SFP+ (Intel X710) + 2× 2.5GbE Intel i226-V",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Minisforum MS-01 Proxmox review — jdhodges.com",
+          "url": "https://www.jdhodges.com/blog/minisforum-ms-01-proxmox-review/",
+          "date": "2024"
+        }
+      },
+      "ram_ceiling": {
+        "value": "96 GB (2× DDR5 SODIMM)",
+        "source": {
+          "title": "Minisforum MS-01 Proxmox 96GB build — jdhodges.com",
+          "url": "https://www.jdhodges.com/blog/minisforum-ms-01-proxmox-review/",
+          "date": "2024"
+        }
+      },
+      "passthrough": {
+        "value": "IOMMU initialises cleanly (DMAR enabled). iGPU (Iris Xe) FULL passthrough is notoriously hard — one owner spent ~24h with no success; the iGPU appears as multiple functions. SR-IOV vGPU (up to 7 instances) is the reliable route for Plex/Jellyfin transcode. PCIe slot + NICs pass through fine.",
+        "rating": "tricky",
+        "source": {
+          "title": "MS-01 i9-13900H Xe iGPU full passthrough — Proxmox forum #146487",
+          "url": "https://forum.proxmox.com/threads/ms-01-i9-13900h-xe-igpu-full-passthrouh.146487/",
+          "date": "2024"
+        }
+      },
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "excellent", "verdict": "Purpose-built homelab virtualization box: 10GbE + i226, 3× NVMe, PCIe slot. Use SR-IOV vGPU not full iGPU passthrough." },
+      "proxmox_fit": {
+        "rating": "excellent",
+        "verdict": "Purpose-built homelab virtualization box: 10GbE + i226, 3× NVMe, PCIe slot. Use SR-IOV vGPU not full iGPU passthrough."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -35,13 +77,47 @@
       "tier": "n100-new-wave",
       "price_band": "$150–180",
       "release": "2023",
-      "idle_watts": { "value": "6–8 W headless; 9–11 W mixed workload; 22–25 W load", "measured": true, "method": "Kill-A-Watt at the wall", "source": { "title": "Low-Power Homelab: Intel N100 & N150 Mini PC Power Guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ecc": { "value": "No (DDR4 SODIMM, non-ECC)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "nic": { "value": "1× 1GbE", "chipset_rating": "solid", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ram_ceiling": { "value": "16 GB (1× DDR4 SODIMM)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "6–8 W headless; 9–11 W mixed workload; 22–25 W load",
+        "measured": true,
+        "method": "Kill-A-Watt at the wall",
+        "source": {
+          "title": "Low-Power Homelab: Intel N100 & N150 Mini PC Power Guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR4 SODIMM, non-ECC)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "16 GB (1× DDR4 SODIMM)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Best-value low-idle N100 for a few containers/light VMs. Single 1GbE and 16 GB ceiling are the limits." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Best-value low-idle N100 for a few containers/light VMs. Single 1GbE and 16 GB ceiling are the limits."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -55,13 +131,47 @@
       "tier": "n100-new-wave",
       "price_band": "$160–200",
       "release": "2024",
-      "idle_watts": { "value": "5–7 W idle; 20–23 W load", "measured": true, "method": "Kill-A-Watt at the wall", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ecc": { "value": "No (LPDDR5 soldered, non-ECC)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "nic": { "value": "1× 2.5GbE", "chipset_rating": "unknown", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ram_ceiling": { "value": "16 GB (LPDDR5, soldered — not upgradeable)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
+      "idle_watts": {
+        "value": "5–7 W idle; 20–23 W load",
+        "measured": true,
+        "method": "Kill-A-Watt at the wall",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (LPDDR5 soldered, non-ECC)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 2.5GbE",
+        "chipset_rating": "unknown",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "16 GB (LPDDR5, soldered — not upgradeable)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "ok", "verdict": "Lowest measured idle here (fanless), but soldered 16 GB LPDDR5 caps it at light duty." },
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "Lowest measured idle here (fanless), but soldered 16 GB LPDDR5 caps it at light duty."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -75,13 +185,47 @@
       "tier": "n100-new-wave",
       "price_band": "$140–170",
       "release": "2024",
-      "idle_watts": { "value": "7–9 W idle; 23–26 W load", "measured": true, "method": "Kill-A-Watt at the wall", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ecc": { "value": "No (DDR4 SODIMM, non-ECC)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "nic": { "value": "1× 1GbE", "chipset_rating": "solid", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ram_ceiling": { "value": "16 GB (1× DDR4 SODIMM)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
+      "idle_watts": {
+        "value": "7–9 W idle; 23–26 W load",
+        "measured": true,
+        "method": "Kill-A-Watt at the wall",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR4 SODIMM, non-ECC)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "16 GB (1× DDR4 SODIMM)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "N100 alternative to the Beelink S12 Pro; idle a touch higher." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "N100 alternative to the Beelink S12 Pro; idle a touch higher."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -95,13 +239,39 @@
       "tier": "n100-new-wave",
       "price_band": "$130–160",
       "release": "2024",
-      "idle_watts": { "value": "6–8 W idle; 21–24 W load", "measured": true, "method": "Kill-A-Watt at the wall", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ecc": { "value": "No (DDR4 SODIMM, non-ECC)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
+      "idle_watts": {
+        "value": "6–8 W idle; 21–24 W load",
+        "measured": true,
+        "method": "Kill-A-Watt at the wall",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR4 SODIMM, non-ECC)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
       "nic": null,
-      "ram_ceiling": { "value": "16 GB (1× DDR4 SODIMM)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
+      "ram_ceiling": {
+        "value": "16 GB (1× DDR4 SODIMM)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Cheap N100 with good thermals per the reviewer; NIC chipset not independently confirmed." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Cheap N100 with good thermals per the reviewer; NIC chipset not independently confirmed."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -115,13 +285,47 @@
       "tier": "n100-new-wave",
       "price_band": "$160–190",
       "release": "2024",
-      "idle_watts": { "value": "8–10 W idle; 24–27 W load (higher draw attributed to dual NIC)", "measured": true, "method": "Kill-A-Watt at the wall", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ecc": { "value": "No (DDR4 SODIMM, non-ECC)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "nic": { "value": "2× LAN (dual NIC)", "chipset_rating": "unknown", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ram_ceiling": { "value": "16 GB (1× DDR4 SODIMM)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
+      "idle_watts": {
+        "value": "8–10 W idle; 24–27 W load (higher draw attributed to dual NIC)",
+        "measured": true,
+        "method": "Kill-A-Watt at the wall",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR4 SODIMM, non-ECC)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "2× LAN (dual NIC)",
+        "chipset_rating": "unknown",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "16 GB (1× DDR4 SODIMM)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "ok", "verdict": "Dual-NIC N100 (router/firewall use); confirm NIC silicon — many batches ship Realtek." },
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "Dual-NIC N100 (router/firewall use); confirm NIC silicon — many batches ship Realtek."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -135,13 +339,47 @@
       "tier": "n100-new-wave",
       "price_band": "$150–180",
       "release": "2025",
-      "idle_watts": { "value": "7–9 W idle; 24–28 W load", "measured": true, "method": "Kill-A-Watt at the wall", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ecc": { "value": "No (DDR4 SODIMM, non-ECC)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "nic": { "value": "1× 2.5GbE", "chipset_rating": "unknown", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
-      "ram_ceiling": { "value": "16 GB (1× DDR4 SODIMM)", "source": { "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np", "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc", "date": "2025" } },
+      "idle_watts": {
+        "value": "7–9 W idle; 24–28 W load",
+        "measured": true,
+        "method": "Kill-A-Watt at the wall",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR4 SODIMM, non-ECC)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 2.5GbE",
+        "chipset_rating": "unknown",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "16 GB (1× DDR4 SODIMM)",
+        "source": {
+          "title": "Low-Power Homelab N100/N150 power guide — bishalkshah.com.np",
+          "url": "https://bishalkshah.com.np/blog/low-power-homelab-n100-mini-pc",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "N150 (binned N100, ~5–10% faster bursty). 2.5GbE; confirm NIC silicon." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "N150 (binned N100, ~5–10% faster bursty). 2.5GbE; confirm NIC silicon."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -155,13 +393,47 @@
       "tier": "n100-new-wave",
       "price_band": "$180–230",
       "release": "2023",
-      "idle_watts": { "value": "~8 W idle", "measured": true, "method": "Wall measurement (buyer's-guide aggregate)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ecc": { "value": "No (DDR4 SODIMM, non-ECC)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "nic": { "value": "2× 2.5GbE", "chipset_rating": "unknown", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ram_ceiling": { "value": "32 GB (2× DDR4 SODIMM)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "~8 W idle",
+        "measured": true,
+        "method": "Wall measurement (buyer's-guide aggregate)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR4 SODIMM, non-ECC)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "2× 2.5GbE",
+        "chipset_rating": "unknown",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Dual-2.5GbE N100, popular as a pfSense/OPNsense or small Proxmox box. Verify NIC silicon (i226 vs Realtek)." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Dual-2.5GbE N100, popular as a pfSense/OPNsense or small Proxmox box. Verify NIC silicon (i226 vs Realtek)."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -175,13 +447,39 @@
       "tier": "n100-new-wave",
       "price_band": "$140–170",
       "release": "2023",
-      "idle_watts": { "value": "6–10 W idle", "measured": true, "method": "Wall measurement (buyer's-guide aggregate)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ecc": { "value": "No (DDR4, non-ECC)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "6–10 W idle",
+        "measured": true,
+        "method": "Wall measurement (buyer's-guide aggregate)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR4, non-ECC)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "nic": null,
-      "ram_ceiling": { "value": "16 GB (DDR4)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "ram_ceiling": {
+        "value": "16 GB (DDR4)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "ok", "verdict": "Entry-level N100; budget option for a couple of containers." },
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "Entry-level N100; budget option for a couple of containers."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -195,13 +493,55 @@
       "tier": "router-board",
       "price_band": "$170–230 (barebones)",
       "release": "2023",
-      "idle_watts": { "value": "~11 W idle on Proxmox (bare install, 32 GB RAM, NVMe); ~17 W with containers + Frigate NVR; ~24.5 W Prime95", "measured": true, "method": "Wall plug meter (PicoPSU build)", "source": { "title": "CWWK i3-N305 / N100 benchmarks & power — Roving Climber", "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/", "date": "2025-01-05" } },
-      "ecc": { "value": "No (DDR5 SODIMM, non-ECC)", "source": { "title": "CWWK N305/N100 4x i226-V product page", "url": "https://cwwk.net/products/cwwk-12th-gen-2-10g-sfp-intel-i3-n305-n100-4x-i226-v-2-5g-firewall-appliance-ddr5-nvme-proxmox-server-soft-router-mini-pc", "date": "2024" } },
-      "nic": { "value": "4× 2.5GbE Intel i226-V (some SKUs add 2× 10G SFP+)", "chipset_rating": "solid", "source": { "title": "CWWK N305/N100 4x i226-V product page", "url": "https://cwwk.net/products/cwwk-12th-gen-2-10g-sfp-intel-i3-n305-n100-4x-i226-v-2-5g-firewall-appliance-ddr5-nvme-proxmox-server-soft-router-mini-pc", "date": "2024" } },
-      "ram_ceiling": { "value": "48 GB (1× DDR5 SODIMM; some SKUs 2 slots)", "source": { "title": "CWWK i3-N305 power/benchmarks — Roving Climber", "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/", "date": "2025-01-05" } },
-      "passthrough": { "value": "4× discrete i226-V NICs pass through cleanly to OPNsense/router VMs — the reason this board is bought.", "rating": "workable", "source": { "title": "CWWK/Topton N100 router experience — Overclockers UK forum", "url": "https://forums.overclockers.co.uk/threads/cwwk-topton-n100-mini-pc-router-experience.18991381/", "date": "2024" } },
+      "idle_watts": {
+        "value": "~11 W idle on Proxmox (bare install, 32 GB RAM, NVMe); ~17 W with containers + Frigate NVR; ~24.5 W Prime95",
+        "measured": true,
+        "method": "Wall plug meter (PicoPSU build)",
+        "source": {
+          "title": "CWWK i3-N305 / N100 benchmarks & power — Roving Climber",
+          "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/",
+          "date": "2025-01-05"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR5 SODIMM, non-ECC)",
+        "source": {
+          "title": "CWWK N305/N100 4x i226-V product page",
+          "url": "https://cwwk.net/products/cwwk-12th-gen-2-10g-sfp-intel-i3-n305-n100-4x-i226-v-2-5g-firewall-appliance-ddr5-nvme-proxmox-server-soft-router-mini-pc",
+          "date": "2024"
+        }
+      },
+      "nic": {
+        "value": "4× 2.5GbE Intel i226-V (some SKUs add 2× 10G SFP+)",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "CWWK N305/N100 4x i226-V product page",
+          "url": "https://cwwk.net/products/cwwk-12th-gen-2-10g-sfp-intel-i3-n305-n100-4x-i226-v-2-5g-firewall-appliance-ddr5-nvme-proxmox-server-soft-router-mini-pc",
+          "date": "2024"
+        }
+      },
+      "ram_ceiling": {
+        "value": "48 GB (1× DDR5 SODIMM; some SKUs 2 slots)",
+        "source": {
+          "title": "CWWK i3-N305 power/benchmarks — Roving Climber",
+          "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/",
+          "date": "2025-01-05"
+        }
+      },
+      "passthrough": {
+        "value": "4× discrete i226-V NICs pass through cleanly to OPNsense/router VMs — the reason this board is bought.",
+        "rating": "workable",
+        "source": {
+          "title": "CWWK/Topton N100 router experience — Overclockers UK forum",
+          "url": "https://forums.overclockers.co.uk/threads/cwwk-topton-n100-mini-pc-router-experience.18991381/",
+          "date": "2024"
+        }
+      },
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "excellent", "verdict": "The router/firewall pick: 4× i226-V (the GOOD 2.5GbE silicon), ~11 W idle, NIC passthrough clean. DDR5 non-ECC." },
+      "proxmox_fit": {
+        "rating": "excellent",
+        "verdict": "The router/firewall pick: 4× i226-V (the GOOD 2.5GbE silicon), ~11 W idle, NIC passthrough clean. DDR5 non-ECC."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -215,13 +555,55 @@
       "tier": "router-board",
       "price_band": "$220–290 (barebones)",
       "release": "2023",
-      "idle_watts": { "value": "~13.5 W idle on Proxmox (32 GB RAM, NVMe, Coral TPU); ~34 W sustained 7-Zip, ~50 W peak", "measured": true, "method": "Wall plug meter (PicoPSU build)", "source": { "title": "CWWK i3-N305 benchmarks & power — Roving Climber", "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/", "date": "2025-01-05" } },
-      "ecc": { "value": "No (DDR5 SODIMM, non-ECC)", "source": { "title": "CWWK N305/N100 4x i226-V product page", "url": "https://cwwk.net/products/cwwk-12th-gen-2-10g-sfp-intel-i3-n305-n100-4x-i226-v-2-5g-firewall-appliance-ddr5-nvme-proxmox-server-soft-router-mini-pc", "date": "2024" } },
-      "nic": { "value": "4× 2.5GbE Intel i226-V (some SKUs add 2× 10G SFP+)", "chipset_rating": "solid", "source": { "title": "CWWK N305/N100 4x i226-V product page", "url": "https://cwwk.net/products/cwwk-12th-gen-2-10g-sfp-intel-i3-n305-n100-4x-i226-v-2-5g-firewall-appliance-ddr5-nvme-proxmox-server-soft-router-mini-pc", "date": "2024" } },
-      "ram_ceiling": { "value": "48 GB (DDR5 SODIMM)", "source": { "title": "CWWK i3-N305 power/benchmarks — Roving Climber", "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/", "date": "2025-01-05" } },
-      "passthrough": { "value": "Discrete i226-V NICs pass through cleanly; 8 cores give headroom for router VM + NAS + a few containers.", "rating": "workable", "source": { "title": "CWWK i3-N305 benchmarks & power — Roving Climber", "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/", "date": "2025-01-05" } },
+      "idle_watts": {
+        "value": "~13.5 W idle on Proxmox (32 GB RAM, NVMe, Coral TPU); ~34 W sustained 7-Zip, ~50 W peak",
+        "measured": true,
+        "method": "Wall plug meter (PicoPSU build)",
+        "source": {
+          "title": "CWWK i3-N305 benchmarks & power — Roving Climber",
+          "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/",
+          "date": "2025-01-05"
+        }
+      },
+      "ecc": {
+        "value": "No (DDR5 SODIMM, non-ECC)",
+        "source": {
+          "title": "CWWK N305/N100 4x i226-V product page",
+          "url": "https://cwwk.net/products/cwwk-12th-gen-2-10g-sfp-intel-i3-n305-n100-4x-i226-v-2-5g-firewall-appliance-ddr5-nvme-proxmox-server-soft-router-mini-pc",
+          "date": "2024"
+        }
+      },
+      "nic": {
+        "value": "4× 2.5GbE Intel i226-V (some SKUs add 2× 10G SFP+)",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "CWWK N305/N100 4x i226-V product page",
+          "url": "https://cwwk.net/products/cwwk-12th-gen-2-10g-sfp-intel-i3-n305-n100-4x-i226-v-2-5g-firewall-appliance-ddr5-nvme-proxmox-server-soft-router-mini-pc",
+          "date": "2024"
+        }
+      },
+      "ram_ceiling": {
+        "value": "48 GB (DDR5 SODIMM)",
+        "source": {
+          "title": "CWWK i3-N305 power/benchmarks — Roving Climber",
+          "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/",
+          "date": "2025-01-05"
+        }
+      },
+      "passthrough": {
+        "value": "Discrete i226-V NICs pass through cleanly; 8 cores give headroom for router VM + NAS + a few containers.",
+        "rating": "workable",
+        "source": {
+          "title": "CWWK i3-N305 benchmarks & power — Roving Climber",
+          "url": "https://rovingclimber.com/2025/01/05/cwwk-i3-n305-benchmarks-power-consumption/",
+          "date": "2025-01-05"
+        }
+      },
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "excellent", "verdict": "8-core sibling of the N100 board: same 4× i226-V, ~2.5 W more idle for 2× the compute. Strong all-in-one router+NAS+Proxmox." },
+      "proxmox_fit": {
+        "rating": "excellent",
+        "verdict": "8-core sibling of the N100 board: same 4× i226-V, ~2.5 W more idle for 2× the compute. Strong all-in-one router+NAS+Proxmox."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -235,13 +617,46 @@
       "tier": "amd-mini",
       "price_band": "$350–450",
       "release": "2023",
-      "idle_watts": { "value": "20–35 W idle", "measured": true, "method": "Wall measurement (buyer's-guide aggregate)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ecc": { "value": "No (consumer Ryzen 7735HS; DDR5 SODIMM, non-ECC). Budget SER6 variants ship soldered RAM.", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "20–35 W idle",
+        "measured": true,
+        "method": "Wall measurement (buyer's-guide aggregate)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (consumer Ryzen 7735HS; DDR5 SODIMM, non-ECC). Budget SER6 variants ship soldered RAM.",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "nic": null,
-      "ram_ceiling": { "value": "64 GB (2× DDR5 SODIMM on socketed variants)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR5 SODIMM on socketed variants)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
-      "amd_reset_bug": { "value": "AMD APU — the Radeon 680M iGPU is subject to the AMD reset bug for VFIO passthrough (GPU fails to reset on VM restart until host reboot). Workaround is gnif's vendor-reset DKMS module; not all APUs are fixed by it.", "source": { "title": "Working around the AMD GPU Reset bug on Proxmox using vendor-reset — Nicholas Sherlock", "url": "https://www.nicksherlock.com/2020/11/working-around-the-amd-gpu-reset-bug-on-proxmox/", "date": "2020-11" } },
-      "proxmox_fit": { "rating": "good", "verdict": "8C/16T of real compute at 20–35 W idle — much more grunt than N100, but higher idle and the AMD reset bug if you want iGPU passthrough." },
+      "amd_reset_bug": {
+        "value": "AMD APU — the Radeon 680M iGPU is subject to the AMD reset bug for VFIO passthrough (GPU fails to reset on VM restart until host reboot). Workaround is gnif's vendor-reset DKMS module; not all APUs are fixed by it.",
+        "source": {
+          "title": "Working around the AMD GPU Reset bug on Proxmox using vendor-reset — Nicholas Sherlock",
+          "url": "https://www.nicksherlock.com/2020/11/working-around-the-amd-gpu-reset-bug-on-proxmox/",
+          "date": "2020-11"
+        }
+      },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "8C/16T of real compute at 20–35 W idle — much more grunt than N100, but higher idle and the AMD reset bug if you want iGPU passthrough."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -255,13 +670,54 @@
       "tier": "amd-mini",
       "price_band": "$500–650",
       "release": "2023",
-      "idle_watts": { "value": "25–45 W idle", "measured": true, "method": "Wall measurement (buyer's-guide aggregate)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ecc": { "value": "No (consumer Ryzen 7940HS; DDR5 SODIMM, non-ECC)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "25–45 W idle",
+        "measured": true,
+        "method": "Wall measurement (buyer's-guide aggregate)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (consumer Ryzen 7940HS; DDR5 SODIMM, non-ECC)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "nic": null,
-      "ram_ceiling": { "value": "96 GB (2× DDR5 SODIMM)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "passthrough": { "value": "Has Oculink for an external eGPU (cleaner than iGPU passthrough). RDNA3 780M iGPU passthrough hits the AMD reset bug.", "rating": "workable", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "amd_reset_bug": { "value": "RDNA3 (Navi-class) iGPU is subject to the AMD reset bug; Proxmox wiki: AMD Navi 5xxx/6xxx suffer the reset bug and need extra effort, may not be fully stable. vendor-reset may or may not cover newer APUs.", "source": { "title": "PCI Passthrough — Proxmox VE wiki", "url": "https://pve.proxmox.com/wiki/PCI_Passthrough", "date": "2025" } },
-      "proxmox_fit": { "rating": "good", "verdict": "Most compute + 96 GB RAM here, but 25–45 W idle is the price. Use Oculink eGPU rather than fighting iGPU passthrough." },
+      "ram_ceiling": {
+        "value": "96 GB (2× DDR5 SODIMM)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "passthrough": {
+        "value": "Has Oculink for an external eGPU (cleaner than iGPU passthrough). RDNA3 780M iGPU passthrough hits the AMD reset bug.",
+        "rating": "workable",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "amd_reset_bug": {
+        "value": "RDNA3 (Navi-class) iGPU is subject to the AMD reset bug; Proxmox wiki: AMD Navi 5xxx/6xxx suffer the reset bug and need extra effort, may not be fully stable. vendor-reset may or may not cover newer APUs.",
+        "source": {
+          "title": "PCI Passthrough — Proxmox VE wiki",
+          "url": "https://pve.proxmox.com/wiki/PCI_Passthrough",
+          "date": "2025"
+        }
+      },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Most compute + 96 GB RAM here, but 25–45 W idle is the price. Use Oculink eGPU rather than fighting iGPU passthrough."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -275,13 +731,47 @@
       "tier": "intel-nuc",
       "price_band": "$450–700",
       "release": "2024",
-      "idle_watts": { "value": "15–28 W idle (Core Ultra). A lower-end Core 3 100U NUC 14 variant idles under 10 W.", "measured": true, "method": "Wall measurement (buyer's-guide aggregate + tier benchmark)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ecc": { "value": "No (consumer NUC; DDR5 SODIMM, non-ECC)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "nic": { "value": "1× 2.5GbE Intel", "chipset_rating": "solid", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ram_ceiling": { "value": "64 GB (2× DDR5 SODIMM)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "15–28 W idle (Core Ultra). A lower-end Core 3 100U NUC 14 variant idles under 10 W.",
+        "measured": true,
+        "method": "Wall measurement (buyer's-guide aggregate + tier benchmark)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (consumer NUC; DDR5 SODIMM, non-ECC)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 2.5GbE Intel",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR5 SODIMM)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Premium build + excellent Linux/BIOS support + Intel 2.5GbE. Higher idle than N100 and pricier; pick the Core 3 variant for low idle." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Premium build + excellent Linux/BIOS support + Intel 2.5GbE. Higher idle than N100 and pricier; pick the Core 3 variant for low idle."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -295,13 +785,47 @@
       "tier": "intel-nuc",
       "price_band": "$400–600",
       "release": "2023",
-      "idle_watts": { "value": "~18 W idle", "measured": true, "method": "Wall measurement (buyer's-guide aggregate)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ecc": { "value": "No (consumer NUC; DDR4 SODIMM, non-ECC)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "nic": { "value": "1× 2.5GbE Intel", "chipset_rating": "solid", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ram_ceiling": { "value": "64 GB (2× DDR4 SODIMM)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "~18 W idle",
+        "measured": true,
+        "method": "Wall measurement (buyer's-guide aggregate)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (consumer NUC; DDR4 SODIMM, non-ECC)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 2.5GbE Intel",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Reliable BIOS/Thunderbolt, Intel 2.5GbE; 12C/16T. ~18 W idle is mid-pack. Intel discontinued NUC, now ASUS." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Reliable BIOS/Thunderbolt, Intel 2.5GbE; 12C/16T. ~18 W idle is mid-pack. Intel discontinued NUC, now ASUS."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -315,13 +839,47 @@
       "tier": "intel-nuc",
       "price_band": "$150–300 used",
       "release": "2018–2021",
-      "idle_watts": { "value": "8.7 W average over a full week (range 7.7–9.8 W), wall power", "measured": true, "method": "myStrom smartplug + Home Assistant CSV (week average)", "source": { "title": "Low-Power Home Server: Real 7-Day Watt Comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
-      "ecc": { "value": "No (consumer NUC, non-ECC)", "source": { "title": "Low-Power Home Server 7-day comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
-      "nic": { "value": "1× 1GbE (gen-dependent)", "chipset_rating": "solid", "source": { "title": "Low-Power Home Server 7-day comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
-      "ram_ceiling": { "value": "32–64 GB depending on gen (2× DDR4 SODIMM)", "source": { "title": "Low-Power Home Server 7-day comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
+      "idle_watts": {
+        "value": "8.7 W average over a full week (range 7.7–9.8 W), wall power",
+        "measured": true,
+        "method": "myStrom smartplug + Home Assistant CSV (week average)",
+        "source": {
+          "title": "Low-Power Home Server: Real 7-Day Watt Comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (consumer NUC, non-ECC)",
+        "source": {
+          "title": "Low-Power Home Server 7-day comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE (gen-dependent)",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Low-Power Home Server 7-day comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32–64 GB depending on gen (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Low-Power Home Server 7-day comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Reference point: a tuned used NUC genuinely averages <9 W over a week — the bar an N100 box must beat. Compare against the MS-01's ~52 W with a full VM stack." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Reference point: a tuned used NUC genuinely averages <9 W over a week — the bar an N100 box must beat. Compare against the MS-01's ~52 W with a full VM stack."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -335,13 +893,47 @@
       "tier": "used-enterprise",
       "price_band": "$60–110 used",
       "release": "2015",
-      "idle_watts": { "value": "11–13 W idle (120 V, quad-core). A Fedora + powertop --auto-tune test on 240 V hit ~6.1–7 W.", "measured": true, "method": "Wall meter (ServeTheHome 120 V); independent Linux/powertop test on 240 V", "source": { "title": "Lenovo ThinkCentre M900 Tiny TinyMiniMicro guide — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m900-tiny-project-tinyminimicro-guide/3/", "date": "2021" } },
-      "ecc": { "value": "No (Q170 chipset, non-ECC)", "source": { "title": "Lenovo ThinkCentre M900 Tiny as a home server — techtipsy", "url": "https://ounapuu.ee/posts/2025/06/06/thinkcentre-m900-tiny/", "date": "2025-06-06" } },
-      "nic": { "value": "1× 1GbE Intel I219", "chipset_rating": "solid", "source": { "title": "Lenovo ThinkCentre M900 Tiny as a home server — techtipsy", "url": "https://ounapuu.ee/posts/2025/06/06/thinkcentre-m900-tiny/", "date": "2025-06-06" } },
-      "ram_ceiling": { "value": "32 GB (2× DDR4 SODIMM)", "source": { "title": "Lenovo ThinkCentre M900 Tiny TinyMiniMicro guide — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m900-tiny-project-tinyminimicro-guide/3/", "date": "2021" } },
+      "idle_watts": {
+        "value": "11–13 W idle (120 V, quad-core). A Fedora + powertop --auto-tune test on 240 V hit ~6.1–7 W.",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V); independent Linux/powertop test on 240 V",
+        "source": {
+          "title": "Lenovo ThinkCentre M900 Tiny TinyMiniMicro guide — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m900-tiny-project-tinyminimicro-guide/3/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "No (Q170 chipset, non-ECC)",
+        "source": {
+          "title": "Lenovo ThinkCentre M900 Tiny as a home server — techtipsy",
+          "url": "https://ounapuu.ee/posts/2025/06/06/thinkcentre-m900-tiny/",
+          "date": "2025-06-06"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel I219",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Lenovo ThinkCentre M900 Tiny as a home server — techtipsy",
+          "url": "https://ounapuu.ee/posts/2025/06/06/thinkcentre-m900-tiny/",
+          "date": "2025-06-06"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Lenovo ThinkCentre M900 Tiny TinyMiniMicro guide — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m900-tiny-project-tinyminimicro-guide/3/",
+          "date": "2021"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Cheap, rock-solid Intel I219 NIC, dead-simple Proxmox. 6th-gen and 32 GB cap are the limits." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Cheap, rock-solid Intel I219 NIC, dead-simple Proxmox. 6th-gen and 32 GB cap are the limits."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -355,13 +947,47 @@
       "tier": "used-enterprise",
       "price_band": "$70–120 used",
       "release": "2017",
-      "idle_watts": { "value": "11–13 W idle (120 V, quad-core)", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "Lenovo ThinkCentre M710q Tiny guide & CE review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m710q-tiny-guide-and-ce-review/3/", "date": "2021" } },
-      "ecc": { "value": "No (Q270 chipset, non-ECC)", "source": { "title": "Lenovo ThinkCentre M710q Tiny guide & CE review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m710q-tiny-guide-and-ce-review/3/", "date": "2021" } },
-      "nic": { "value": "1× 1GbE Intel I219", "chipset_rating": "solid", "source": { "title": "Lenovo ThinkCentre M710q Tiny guide & CE review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m710q-tiny-guide-and-ce-review/3/", "date": "2021" } },
-      "ram_ceiling": { "value": "32 GB (2× DDR4 SODIMM)", "source": { "title": "Lenovo ThinkCentre M710q Tiny guide & CE review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m710q-tiny-guide-and-ce-review/3/", "date": "2021" } },
+      "idle_watts": {
+        "value": "11–13 W idle (120 V, quad-core)",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "Lenovo ThinkCentre M710q Tiny guide & CE review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m710q-tiny-guide-and-ce-review/3/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "No (Q270 chipset, non-ECC)",
+        "source": {
+          "title": "Lenovo ThinkCentre M710q Tiny guide & CE review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m710q-tiny-guide-and-ce-review/3/",
+          "date": "2021"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel I219",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Lenovo ThinkCentre M710q Tiny guide & CE review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m710q-tiny-guide-and-ce-review/3/",
+          "date": "2021"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Lenovo ThinkCentre M710q Tiny guide & CE review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m710q-tiny-guide-and-ce-review/3/",
+          "date": "2021"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "7th-gen step up from the M900; same solid I219 NIC and easy Proxmox. A homelab staple." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "7th-gen step up from the M900; same solid I219 NIC and easy Proxmox. A homelab staple."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -375,13 +1001,55 @@
       "tier": "used-enterprise",
       "price_band": "$120–200 used",
       "release": "2018",
-      "idle_watts": { "value": "12–15 W idle (120 V, quad/six-core); ships with a 90 W adapter", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/", "date": "2021" } },
-      "ecc": { "value": "No (Q370 chipset, non-ECC)", "source": { "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/", "date": "2021" } },
-      "nic": { "value": "1× 1GbE Intel I219", "chipset_rating": "solid", "source": { "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/", "date": "2021" } },
-      "ram_ceiling": { "value": "64 GB (2× DDR4 SODIMM)", "source": { "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/", "date": "2021" } },
-      "passthrough": { "value": "Has an optional PCIe/M.2 riser slot; widely used for an added NIC. iGPU (UHD 630) transcode works well under Proxmox LXC.", "rating": "workable", "source": { "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/", "date": "2021" } },
+      "idle_watts": {
+        "value": "12–15 W idle (120 V, quad/six-core); ships with a 90 W adapter",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "No (Q370 chipset, non-ECC)",
+        "source": {
+          "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel I219",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
+      "passthrough": {
+        "value": "Has an optional PCIe/M.2 riser slot; widely used for an added NIC. iGPU (UHD 630) transcode works well under Proxmox LXC.",
+        "rating": "workable",
+        "source": {
+          "title": "Lenovo ThinkCentre M920/M920q Tiny guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "excellent", "verdict": "6-core, 64 GB ceiling, riser slot, UHD 630 for transcode — the most capable used 1L Intel box. Slightly higher idle." },
+      "proxmox_fit": {
+        "rating": "excellent",
+        "verdict": "6-core, 64 GB ceiling, riser slot, UHD 630 for transcode — the most capable used 1L Intel box. Slightly higher idle."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -395,13 +1063,47 @@
       "tier": "used-enterprise",
       "price_band": "$55–90 used",
       "release": "2017",
-      "idle_watts": { "value": "11–14 W idle (120 V, quad-core)", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "Dell OptiPlex 3050 Micro TinyMiniMicro guide — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-3050-micro-project-tinyminimicro-guide-review/3/", "date": "2021" } },
-      "ecc": { "value": "No (non-ECC)", "source": { "title": "Dell OptiPlex 3050 Micro TinyMiniMicro guide — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-3050-micro-project-tinyminimicro-guide-review/3/", "date": "2021" } },
-      "nic": { "value": "1× 1GbE Intel I219", "chipset_rating": "solid", "source": { "title": "Dell OptiPlex 3050 Micro TinyMiniMicro guide — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-3050-micro-project-tinyminimicro-guide-review/3/", "date": "2021" } },
-      "ram_ceiling": { "value": "32 GB (2× DDR4 SODIMM)", "source": { "title": "Dell OptiPlex 3050 Micro TinyMiniMicro guide — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-3050-micro-project-tinyminimicro-guide-review/3/", "date": "2021" } },
+      "idle_watts": {
+        "value": "11–14 W idle (120 V, quad-core)",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "Dell OptiPlex 3050 Micro TinyMiniMicro guide — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-3050-micro-project-tinyminimicro-guide-review/3/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "No (non-ECC)",
+        "source": {
+          "title": "Dell OptiPlex 3050 Micro TinyMiniMicro guide — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-3050-micro-project-tinyminimicro-guide-review/3/",
+          "date": "2021"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel I219",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Dell OptiPlex 3050 Micro TinyMiniMicro guide — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-3050-micro-project-tinyminimicro-guide-review/3/",
+          "date": "2021"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Dell OptiPlex 3050 Micro TinyMiniMicro guide — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-3050-micro-project-tinyminimicro-guide-review/3/",
+          "date": "2021"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Cheapest reliable used 1L Intel box; single 1GbE I219, 32 GB cap." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Cheapest reliable used 1L Intel box; single 1GbE I219, 32 GB cap."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -415,13 +1117,47 @@
       "tier": "used-enterprise",
       "price_band": "$110–180 used",
       "release": "2019",
-      "idle_watts": { "value": "just over 13 W idle (120 V, six-core)", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "Dell OptiPlex 7070 Micro TinyMiniMicro guide & review — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/", "date": "2021" } },
-      "ecc": { "value": "No (non-ECC)", "source": { "title": "Dell OptiPlex 7070 Micro TinyMiniMicro guide & review — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/", "date": "2021" } },
-      "nic": { "value": "1× 1GbE Intel I219", "chipset_rating": "solid", "source": { "title": "Dell OptiPlex 7070 Micro TinyMiniMicro guide & review — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/", "date": "2021" } },
-      "ram_ceiling": { "value": "64 GB (2× DDR4 SODIMM)", "source": { "title": "Dell OptiPlex 7070 Micro TinyMiniMicro guide & review — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/", "date": "2021" } },
+      "idle_watts": {
+        "value": "just over 13 W idle (120 V, six-core)",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "Dell OptiPlex 7070 Micro TinyMiniMicro guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "No (non-ECC)",
+        "source": {
+          "title": "Dell OptiPlex 7070 Micro TinyMiniMicro guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel I219",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Dell OptiPlex 7070 Micro TinyMiniMicro guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Dell OptiPlex 7070 Micro TinyMiniMicro guide & review — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/",
+          "date": "2021"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "6-core 9th-gen, 64 GB cap, ~13 W idle — a strong mid-tier used Dell." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "6-core 9th-gen, 64 GB cap, ~13 W idle — a strong mid-tier used Dell."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -435,13 +1171,47 @@
       "tier": "used-enterprise",
       "price_band": "$100–170 used",
       "release": "2018",
-      "idle_watts": { "value": "just over 18 W idle (120 V) on the 65 W-TDP CPU — notably higher than the 35 W 'T' chips (~11–14 W)", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "Dell OptiPlex 7060 Micro at 65W TDP CPU overview — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-7060-micro-tinyminimicro-at-65w-tdp-cpu-overview/3/", "date": "2021" } },
-      "ecc": { "value": "No (non-ECC)", "source": { "title": "Dell OptiPlex 7060 Micro at 65W TDP CPU overview — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-7060-micro-tinyminimicro-at-65w-tdp-cpu-overview/3/", "date": "2021" } },
-      "nic": { "value": "1× 1GbE Intel I219", "chipset_rating": "solid", "source": { "title": "Dell OptiPlex 7060 Micro at 65W TDP CPU overview — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-7060-micro-tinyminimicro-at-65w-tdp-cpu-overview/3/", "date": "2021" } },
-      "ram_ceiling": { "value": "64 GB (2× DDR4 SODIMM)", "source": { "title": "Dell OptiPlex 7060 Micro at 65W TDP CPU overview — ServeTheHome", "url": "https://www.servethehome.com/dell-optiplex-7060-micro-tinyminimicro-at-65w-tdp-cpu-overview/3/", "date": "2021" } },
+      "idle_watts": {
+        "value": "just over 18 W idle (120 V) on the 65 W-TDP CPU — notably higher than the 35 W 'T' chips (~11–14 W)",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "Dell OptiPlex 7060 Micro at 65W TDP CPU overview — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-7060-micro-tinyminimicro-at-65w-tdp-cpu-overview/3/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "No (non-ECC)",
+        "source": {
+          "title": "Dell OptiPlex 7060 Micro at 65W TDP CPU overview — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-7060-micro-tinyminimicro-at-65w-tdp-cpu-overview/3/",
+          "date": "2021"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel I219",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Dell OptiPlex 7060 Micro at 65W TDP CPU overview — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-7060-micro-tinyminimicro-at-65w-tdp-cpu-overview/3/",
+          "date": "2021"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Dell OptiPlex 7060 Micro at 65W TDP CPU overview — ServeTheHome",
+          "url": "https://www.servethehome.com/dell-optiplex-7060-micro-tinyminimicro-at-65w-tdp-cpu-overview/3/",
+          "date": "2021"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "ok", "verdict": "Cautionary entry: a 65 W-TDP desktop chip in a Micro idles ~18 W, ~50% above its 'T' siblings — proof TDP misleads. Prefer the 'T' SKU for always-on." },
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "Cautionary entry: a 65 W-TDP desktop chip in a Micro idles ~18 W, ~50% above its 'T' siblings — proof TDP misleads. Prefer the 'T' SKU for always-on."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -455,13 +1225,47 @@
       "tier": "used-enterprise",
       "price_band": "$50–90 used",
       "release": "2015",
-      "idle_watts": { "value": "11–14 W idle (120 V, quad-core)", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "HP EliteDesk 800 G2 Mini TinyMiniMicro CE review — ServeTheHome", "url": "https://www.servethehome.com/hp-elitedesk-800-g2-mini-project-tinyminimicro-ce-review/3/", "date": "2021" } },
-      "ecc": { "value": "No (non-ECC)", "source": { "title": "HP EliteDesk 800 G2 Mini TinyMiniMicro CE review — ServeTheHome", "url": "https://www.servethehome.com/hp-elitedesk-800-g2-mini-project-tinyminimicro-ce-review/3/", "date": "2021" } },
-      "nic": { "value": "1× 1GbE Intel I219", "chipset_rating": "solid", "source": { "title": "HP EliteDesk 800 G2 Mini TinyMiniMicro CE review — ServeTheHome", "url": "https://www.servethehome.com/hp-elitedesk-800-g2-mini-project-tinyminimicro-ce-review/3/", "date": "2021" } },
-      "ram_ceiling": { "value": "32 GB (2× DDR4 SODIMM)", "source": { "title": "HP EliteDesk 800 G2 Mini TinyMiniMicro CE review — ServeTheHome", "url": "https://www.servethehome.com/hp-elitedesk-800-g2-mini-project-tinyminimicro-ce-review/3/", "date": "2021" } },
+      "idle_watts": {
+        "value": "11–14 W idle (120 V, quad-core)",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "HP EliteDesk 800 G2 Mini TinyMiniMicro CE review — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g2-mini-project-tinyminimicro-ce-review/3/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "No (non-ECC)",
+        "source": {
+          "title": "HP EliteDesk 800 G2 Mini TinyMiniMicro CE review — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g2-mini-project-tinyminimicro-ce-review/3/",
+          "date": "2021"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel I219",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "HP EliteDesk 800 G2 Mini TinyMiniMicro CE review — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g2-mini-project-tinyminimicro-ce-review/3/",
+          "date": "2021"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "HP EliteDesk 800 G2 Mini TinyMiniMicro CE review — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g2-mini-project-tinyminimicro-ce-review/3/",
+          "date": "2021"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "HP equivalent of the M900-class boxes; cheap, I219 NIC, easy Proxmox." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "HP equivalent of the M900-class boxes; cheap, I219 NIC, easy Proxmox."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -475,13 +1279,47 @@
       "tier": "used-enterprise",
       "price_band": "$60–100 used",
       "release": "2017",
-      "idle_watts": { "value": "~12 W idle (120 V); ~51 W max load on its 65 W adapter", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "HP EliteDesk 800 G3 Mini CE review TinyMiniMicro — ServeTheHome", "url": "https://www.servethehome.com/hp-elitedesk-800-g3-mini-ce-review-project-tinyminimicro/4/", "date": "2021" } },
-      "ecc": { "value": "No (non-ECC)", "source": { "title": "HP EliteDesk 800 G3 Mini CE review TinyMiniMicro — ServeTheHome", "url": "https://www.servethehome.com/hp-elitedesk-800-g3-mini-ce-review-project-tinyminimicro/4/", "date": "2021" } },
-      "nic": { "value": "1× 1GbE Intel I219", "chipset_rating": "solid", "source": { "title": "HP EliteDesk 800 G3 Mini CE review TinyMiniMicro — ServeTheHome", "url": "https://www.servethehome.com/hp-elitedesk-800-g3-mini-ce-review-project-tinyminimicro/4/", "date": "2021" } },
-      "ram_ceiling": { "value": "32 GB (2× DDR4 SODIMM)", "source": { "title": "HP EliteDesk 800 G3 Mini CE review TinyMiniMicro — ServeTheHome", "url": "https://www.servethehome.com/hp-elitedesk-800-g3-mini-ce-review-project-tinyminimicro/4/", "date": "2021" } },
+      "idle_watts": {
+        "value": "~12 W idle (120 V); ~51 W max load on its 65 W adapter",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "HP EliteDesk 800 G3 Mini CE review TinyMiniMicro — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g3-mini-ce-review-project-tinyminimicro/4/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "No (non-ECC)",
+        "source": {
+          "title": "HP EliteDesk 800 G3 Mini CE review TinyMiniMicro — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g3-mini-ce-review-project-tinyminimicro/4/",
+          "date": "2021"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel I219",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "HP EliteDesk 800 G3 Mini CE review TinyMiniMicro — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g3-mini-ce-review-project-tinyminimicro/4/",
+          "date": "2021"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "HP EliteDesk 800 G3 Mini CE review TinyMiniMicro — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g3-mini-ce-review-project-tinyminimicro/4/",
+          "date": "2021"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "7th-gen HP 1L; ~12 W idle right in the expected band, solid I219 NIC." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "7th-gen HP 1L; ~12 W idle right in the expected band, solid I219 NIC."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -495,13 +1333,47 @@
       "tier": "used-enterprise",
       "price_band": "$180–280 used",
       "release": "2020",
-      "idle_watts": { "value": "~12 W idle", "measured": true, "method": "Wall measurement (buyer's-guide aggregate)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ecc": { "value": "No (non-ECC)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "nic": { "value": "1× 1GbE Intel", "chipset_rating": "solid", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ram_ceiling": { "value": "64 GB (2× DDR4 SODIMM)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "~12 W idle",
+        "measured": true,
+        "method": "Wall measurement (buyer's-guide aggregate)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (non-ECC)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "Newer 10th-gen 6-core HP 1L; 64 GB, business-class driver support, ~12 W idle." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Newer 10th-gen 6-core HP 1L; 64 GB, business-class driver support, ~12 W idle."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -515,13 +1387,47 @@
       "tier": "used-enterprise",
       "price_band": "$200–300 used",
       "release": "2021",
-      "idle_watts": { "value": "~12 W idle", "measured": true, "method": "Wall measurement (buyer's-guide aggregate)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ecc": { "value": "No (non-ECC)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "nic": { "value": "1× 1GbE Intel", "chipset_rating": "solid", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
-      "ram_ceiling": { "value": "64 GB (2× DDR4 SODIMM)", "source": { "title": "Mini PC homelab comparison — homelabstarter.com", "url": "https://homelabstarter.com/homelab-mini-pc-comparison/", "date": "2025" } },
+      "idle_watts": {
+        "value": "~12 W idle",
+        "measured": true,
+        "method": "Wall measurement (buyer's-guide aggregate)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "No (non-ECC)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Intel",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Mini PC homelab comparison — homelabstarter.com",
+          "url": "https://homelabstarter.com/homelab-mini-pc-comparison/",
+          "date": "2025"
+        }
+      },
       "passthrough": null,
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "good", "verdict": "11th-gen 6-core Lenovo Tiny; strong BIOS support, identical use case to the EliteDesk 800 G6." },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "11th-gen 6-core Lenovo Tiny; strong BIOS support, identical use case to the EliteDesk 800 G6."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -535,13 +1441,54 @@
       "tier": "used-enterprise",
       "price_band": "$90–150 used",
       "release": "2020",
-      "idle_watts": { "value": "~11 W idle (120 V)", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "Lenovo ThinkCentre M75q-1 Tiny TinyMiniMicro review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-1-tiny-review-project-tinyminimicro/4/", "date": "2020" } },
-      "ecc": { "value": "Unknown / unconfirmed (Ryzen PRO APU; ECC not validated by community hands-on testing)", "source": { "title": "Lenovo ThinkCentre M75q-1 Tiny TinyMiniMicro review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-1-tiny-review-project-tinyminimicro/4/", "date": "2020" } },
-      "nic": { "value": "1× 1GbE Realtek RTL8111 (NOT Intel — works on Proxmox/Linux, not on VMware ESXi which dropped Realtek)", "chipset_rating": "caution", "source": { "title": "Home Lab Proxmox upgrade with Lenovo M75q / AMD DASH — Geek Tank", "url": "https://geektank.net/2023/11/21/home-lab-proxmox-upgrade-and-using-lenovo-amd-dash/", "date": "2023-11-21" } },
-      "ram_ceiling": { "value": "32 GB (2× DDR4 SODIMM)", "source": { "title": "Lenovo ThinkCentre M75q-1 Tiny TinyMiniMicro review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-1-tiny-review-project-tinyminimicro/4/", "date": "2020" } },
+      "idle_watts": {
+        "value": "~11 W idle (120 V)",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q-1 Tiny TinyMiniMicro review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-1-tiny-review-project-tinyminimicro/4/",
+          "date": "2020"
+        }
+      },
+      "ecc": {
+        "value": "Unknown / unconfirmed (Ryzen PRO APU; ECC not validated by community hands-on testing)",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q-1 Tiny TinyMiniMicro review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-1-tiny-review-project-tinyminimicro/4/",
+          "date": "2020"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Realtek RTL8111 (NOT Intel — works on Proxmox/Linux, not on VMware ESXi which dropped Realtek)",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Home Lab Proxmox upgrade with Lenovo M75q / AMD DASH — Geek Tank",
+          "url": "https://geektank.net/2023/11/21/home-lab-proxmox-upgrade-and-using-lenovo-amd-dash/",
+          "date": "2023-11-21"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q-1 Tiny TinyMiniMicro review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-1-tiny-review-project-tinyminimicro/4/",
+          "date": "2020"
+        }
+      },
       "passthrough": null,
-      "amd_reset_bug": { "value": "Vega iGPU is subject to the AMD reset bug for VFIO passthrough; needs vendor-reset. Community reports it does NOT reliably fix every APU.", "source": { "title": "Working around the AMD GPU Reset bug on Proxmox using vendor-reset — Nicholas Sherlock", "url": "https://www.nicksherlock.com/2020/11/working-around-the-amd-gpu-reset-bug-on-proxmox/", "date": "2020-11" } },
-      "proxmox_fit": { "rating": "ok", "verdict": "First widely-available AMD 1L; cheap 4C/8T. Note: Realtek NIC (Proxmox-only, not ESXi) and reset-bug for iGPU passthrough." },
+      "amd_reset_bug": {
+        "value": "Vega iGPU is subject to the AMD reset bug for VFIO passthrough; needs vendor-reset. Community reports it does NOT reliably fix every APU.",
+        "source": {
+          "title": "Working around the AMD GPU Reset bug on Proxmox using vendor-reset — Nicholas Sherlock",
+          "url": "https://www.nicksherlock.com/2020/11/working-around-the-amd-gpu-reset-bug-on-proxmox/",
+          "date": "2020-11"
+        }
+      },
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "First widely-available AMD 1L; cheap 4C/8T. Note: Realtek NIC (Proxmox-only, not ESXi) and reset-bug for iGPU passthrough."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -555,13 +1502,54 @@
       "tier": "used-enterprise",
       "price_band": "$200–320 used",
       "release": "2021",
-      "idle_watts": { "value": "~12 W idle (120 V). Standby: 0.8 W (WoL) / 2.1 W (DASH on)", "measured": true, "method": "Wall meter (ServeTheHome 120 V)", "source": { "title": "Lenovo ThinkCentre M75q Gen2 Tiny review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-gen2-tiny-review-amd-changes-the-game/4/", "date": "2021" } },
-      "ecc": { "value": "Claimed supported by ServeTheHome ('stick to ECC — it is supported'), but NOT confirmed by community hands-on testing — multiple readers asked for a specific working ECC SODIMM and it was never validated. Treat ECC as unverified.", "source": { "title": "Lenovo ThinkCentre M75q Gen2 Tiny review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-gen2-tiny-review-amd-changes-the-game/4/", "date": "2021" } },
-      "nic": { "value": "1× 1GbE Realtek RTL8111 (Proxmox/Linux fine; not supported on VMware ESXi)", "chipset_rating": "caution", "source": { "title": "Lenovo ThinkCentre M75q Gen2 Tiny review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-gen2-tiny-review-amd-changes-the-game/4/", "date": "2021" } },
-      "ram_ceiling": { "value": "64 GB (2× DDR4 SODIMM). Single M.2 slot (Gen2).", "source": { "title": "Lenovo ThinkCentre M75q Gen2 Tiny review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-gen2-tiny-review-amd-changes-the-game/4/", "date": "2021" } },
+      "idle_watts": {
+        "value": "~12 W idle (120 V). Standby: 0.8 W (WoL) / 2.1 W (DASH on)",
+        "measured": true,
+        "method": "Wall meter (ServeTheHome 120 V)",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q Gen2 Tiny review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-gen2-tiny-review-amd-changes-the-game/4/",
+          "date": "2021"
+        }
+      },
+      "ecc": {
+        "value": "Claimed supported by ServeTheHome ('stick to ECC — it is supported'), but NOT confirmed by community hands-on testing — multiple readers asked for a specific working ECC SODIMM and it was never validated. Treat ECC as unverified.",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q Gen2 Tiny review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-gen2-tiny-review-amd-changes-the-game/4/",
+          "date": "2021"
+        }
+      },
+      "nic": {
+        "value": "1× 1GbE Realtek RTL8111 (Proxmox/Linux fine; not supported on VMware ESXi)",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q Gen2 Tiny review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-gen2-tiny-review-amd-changes-the-game/4/",
+          "date": "2021"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4 SODIMM). Single M.2 slot (Gen2).",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q Gen2 Tiny review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-gen2-tiny-review-amd-changes-the-game/4/",
+          "date": "2021"
+        }
+      },
       "passthrough": null,
-      "amd_reset_bug": { "value": "Vega iGPU subject to the AMD reset bug for VFIO passthrough; vendor-reset workaround required and not guaranteed on every APU.", "source": { "title": "Working around the AMD GPU Reset bug on Proxmox using vendor-reset — Nicholas Sherlock", "url": "https://www.nicksherlock.com/2020/11/working-around-the-amd-gpu-reset-bug-on-proxmox/", "date": "2020-11" } },
-      "proxmox_fit": { "rating": "good", "verdict": "Best perf/W in the used-1L AMD class (up to 8C/16T at ~12 W idle). Caveats: Realtek NIC, single M.2, PSB CPU-lock, ECC unverified." },
+      "amd_reset_bug": {
+        "value": "Vega iGPU subject to the AMD reset bug for VFIO passthrough; vendor-reset workaround required and not guaranteed on every APU.",
+        "source": {
+          "title": "Working around the AMD GPU Reset bug on Proxmox using vendor-reset — Nicholas Sherlock",
+          "url": "https://www.nicksherlock.com/2020/11/working-around-the-amd-gpu-reset-bug-on-proxmox/",
+          "date": "2020-11"
+        }
+      },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Best perf/W in the used-1L AMD class (up to 8C/16T at ~12 W idle). Caveats: Realtek NIC, single M.2, PSB CPU-lock, ECC unverified."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     },
@@ -575,13 +1563,54 @@
       "tier": "amd-mini",
       "price_band": "$400–550",
       "release": "2024",
-      "idle_watts": { "value": "Not separately published by STH for Gen5; expect mid-teens W idle in line with the AMD-APU 1L class (Gen2 ~12 W)", "measured": false, "method": "Editorial estimate from class — NOT a measured value", "source": { "title": "Lenovo ThinkCentre M75q Tiny Gen5 review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-tiny-gen5-review-an-amd-ryzen-powered-tinyminimicro/2/", "date": "2024" } },
-      "ecc": { "value": "Unverified (ECC not validated by community on this gen)", "source": { "title": "Lenovo ThinkCentre M75q Tiny Gen5 review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-tiny-gen5-review-an-amd-ryzen-powered-tinyminimicro/2/", "date": "2024" } },
-      "nic": { "value": "1× 2.5GbE (gen5 upgrade) — confirm silicon (Realtek vs Intel) on the unit you receive", "chipset_rating": "unknown", "source": { "title": "Lenovo ThinkCentre M75q Tiny Gen5 review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-tiny-gen5-review-an-amd-ryzen-powered-tinyminimicro/2/", "date": "2024" } },
-      "ram_ceiling": { "value": "Officially 64 GB; STH got 128 GB (2× 64 GB) working — first 128 GB 1L in TinyMiniMicro history. Two M.2 slots.", "source": { "title": "Lenovo ThinkCentre M75q Tiny Gen5 review — ServeTheHome", "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-tiny-gen5-review-an-amd-ryzen-powered-tinyminimicro/2/", "date": "2024" } },
+      "idle_watts": {
+        "value": "Not separately published by STH for Gen5; expect mid-teens W idle in line with the AMD-APU 1L class (Gen2 ~12 W)",
+        "measured": false,
+        "method": "Editorial estimate from class — NOT a measured value",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q Tiny Gen5 review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-tiny-gen5-review-an-amd-ryzen-powered-tinyminimicro/2/",
+          "date": "2024"
+        }
+      },
+      "ecc": {
+        "value": "Unverified (ECC not validated by community on this gen)",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q Tiny Gen5 review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-tiny-gen5-review-an-amd-ryzen-powered-tinyminimicro/2/",
+          "date": "2024"
+        }
+      },
+      "nic": {
+        "value": "1× 2.5GbE (gen5 upgrade) — confirm silicon (Realtek vs Intel) on the unit you receive",
+        "chipset_rating": "unknown",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q Tiny Gen5 review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-tiny-gen5-review-an-amd-ryzen-powered-tinyminimicro/2/",
+          "date": "2024"
+        }
+      },
+      "ram_ceiling": {
+        "value": "Officially 64 GB; STH got 128 GB (2× 64 GB) working — first 128 GB 1L in TinyMiniMicro history. Two M.2 slots.",
+        "source": {
+          "title": "Lenovo ThinkCentre M75q Tiny Gen5 review — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m75q-tiny-gen5-review-an-amd-ryzen-powered-tinyminimicro/2/",
+          "date": "2024"
+        }
+      },
       "passthrough": null,
-      "amd_reset_bug": { "value": "Modern Radeon (RDNA3) iGPU — AMD reset bug applies for passthrough; newer APUs may need a patched vendor-reset or recent kernel + hookscript.", "source": { "title": "PCI Passthrough — Proxmox VE wiki", "url": "https://pve.proxmox.com/wiki/PCI_Passthrough", "date": "2025" } },
-      "proxmox_fit": { "rating": "good", "verdict": "Fixes the Gen2 limits: 2× M.2 and 128 GB RAM achievable. Idle is an estimate (flagged) — verify on your unit." },
+      "amd_reset_bug": {
+        "value": "Modern Radeon (RDNA3) iGPU — AMD reset bug applies for passthrough; newer APUs may need a patched vendor-reset or recent kernel + hookscript.",
+        "source": {
+          "title": "PCI Passthrough — Proxmox VE wiki",
+          "url": "https://pve.proxmox.com/wiki/PCI_Passthrough",
+          "date": "2025"
+        }
+      },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Fixes the Gen2 limits: 2× M.2 and 128 GB RAM achievable. Idle is an estimate (flagged) — verify on your unit."
+      },
       "last_verified": "2026-06-02",
       "confidence": "medium"
     },
@@ -595,13 +1624,1010 @@
       "tier": "tower-server",
       "price_band": "$1,000+",
       "release": "2024",
-      "idle_watts": { "value": "~106 W average (range 90–179 W) with a 10GbE add-in card and dual PSU", "measured": true, "method": "iDRAC 9 power monitoring (week average)", "source": { "title": "Low-Power Home Server: Real 7-Day Watt Comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
-      "ecc": { "value": "Yes — true ECC (Xeon E + server board). The reason to pay the power tax.", "source": { "title": "Low-Power Home Server 7-day comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
-      "nic": { "value": "Onboard 1GbE/10GbE (BroadCom/Intel) + 10GbE add-in card", "chipset_rating": "solid", "source": { "title": "Low-Power Home Server 7-day comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
-      "ram_ceiling": { "value": "Up to 128 GB+ DDR5 ECC UDIMM", "source": { "title": "Low-Power Home Server 7-day comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
-      "passthrough": { "value": "Full PCIe slots, IPMI/iDRAC, real ECC and clean IOMMU — the 'do it properly' end of the scale.", "rating": "clean", "source": { "title": "Low-Power Home Server 7-day comparison — edywerder.ch", "url": "https://edywerder.ch/low-power-home-server/", "date": "2025" } },
+      "idle_watts": {
+        "value": "~106 W average (range 90–179 W) with a 10GbE add-in card and dual PSU",
+        "measured": true,
+        "method": "iDRAC 9 power monitoring (week average)",
+        "source": {
+          "title": "Low-Power Home Server: Real 7-Day Watt Comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
+      "ecc": {
+        "value": "Yes — true ECC (Xeon E + server board). The reason to pay the power tax.",
+        "source": {
+          "title": "Low-Power Home Server 7-day comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
+      "nic": {
+        "value": "Onboard 1GbE/10GbE (BroadCom/Intel) + 10GbE add-in card",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Low-Power Home Server 7-day comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
+      "ram_ceiling": {
+        "value": "Up to 128 GB+ DDR5 ECC UDIMM",
+        "source": {
+          "title": "Low-Power Home Server 7-day comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
+      "passthrough": {
+        "value": "Full PCIe slots, IPMI/iDRAC, real ECC and clean IOMMU — the 'do it properly' end of the scale.",
+        "rating": "clean",
+        "source": {
+          "title": "Low-Power Home Server 7-day comparison — edywerder.ch",
+          "url": "https://edywerder.ch/low-power-home-server/",
+          "date": "2025"
+        }
+      },
       "amd_reset_bug": null,
-      "proxmox_fit": { "rating": "ok", "verdict": "High-side reference: if you genuinely need ECC + IPMI + slots, this is the cost — ~106 W idle, ~12× an N100. Most homelabs don't need it." },
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "High-side reference: if you genuinely need ECC + IPMI + slots, this is the cost — ~106 W idle, ~12× an N100. Most homelabs don't need it."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "lenovo-thinkcentre-m720q-tiny",
+      "name": "Lenovo ThinkCentre M720q Tiny",
+      "brand": "Lenovo",
+      "cpu": "Intel 8th-gen T-series (STH tested Pentium Gold G5400T; i5-8500T SKUs exist)",
+      "cores": "2C/4T tested (up to 6C SKUs)",
+      "form_factor": "1 L Tiny",
+      "tier": "used-enterprise",
+      "price_band": "$120–200 (used)",
+      "release": "2018",
+      "idle_watts": {
+        "value": "~11–14 W idle (dual-core G5400T config, 120 V wall); an i5-8500T config draws somewhat more",
+        "measured": true,
+        "method": "Wall meter (120 V)",
+        "source": {
+          "title": "Lenovo ThinkCentre M720q Project TinyMiniMicro Feature — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m720q-tinyminimicro-feature/3/",
+          "date": "2020-09-05"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Intel i219 1GbE",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Lenovo ThinkCentre M720q Project TinyMiniMicro Feature — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m720q-tinyminimicro-feature/",
+          "date": "2020-09-05"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Lenovo ThinkCentre M720q Project TinyMiniMicro Feature — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m720q-tinyminimicro-feature/",
+          "date": "2020-09-05"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Low 11–14 W idle (on the tested dual-core SKU), a solid Intel i219 1GbE NIC and 32 GB DDR4 ceiling make a clean low-power 1 L Proxmox node; an i5-8500T config idles a bit higher."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "lenovo-thinkcentre-m715q-tiny",
+      "name": "Lenovo ThinkCentre M715q Tiny",
+      "brand": "Lenovo",
+      "cpu": "AMD Ryzen 3 PRO 2200GE (STH tested); other AMD Ryzen PRO / A-series APUs exist",
+      "cores": "4C / 4T (tested 2200GE)",
+      "form_factor": "1 L Tiny",
+      "tier": "used-enterprise",
+      "price_band": "$120–200 (used)",
+      "release": "2018",
+      "idle_watts": {
+        "value": "~14–17 W idle (quad-core Ryzen PRO 3 2200GE config, 120 V wall)",
+        "measured": true,
+        "method": "Wall meter (120 V)",
+        "source": {
+          "title": "Lenovo ThinkCentre M715q Tiny CE Review AMD Ryzen TMM — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m715q-tiny-ce-review-amd-ryzen-tmm/3/",
+          "date": "2020-08-27"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Realtek RTL8111 1GbE",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Lenovo ThinkCentre M715q Tiny CE Review AMD Ryzen TMM — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m715q-tiny-ce-review-amd-ryzen-tmm/",
+          "date": "2020-08-27"
+        }
+      },
+      "ram_ceiling": {
+        "value": "2× DDR4 SODIMM slots",
+        "source": {
+          "title": "Lenovo ThinkCentre M715q Tiny CE Review AMD Ryzen TMM — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m715q-tiny-ce-review-amd-ryzen-tmm/",
+          "date": "2020-08-27"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "Workable AMD Ryzen PRO 1 L node idling 14–17 W, but the Realtek RTL8111 NIC is less hypervisor-friendly than its Intel-i219 peers and idle runs a few watts higher than comparable Intel Tinys."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "lenovo-thinkcentre-m920x-tiny",
+      "name": "Lenovo ThinkCentre M920x Tiny",
+      "brand": "Lenovo",
+      "cpu": "Intel Core i5-8500T (STH config with AMD Radeon RX 560 dGPU)",
+      "cores": "6C / 6T",
+      "form_factor": "1 L Tiny (taller M920x chassis with dGPU)",
+      "tier": "used-enterprise",
+      "price_band": "$200–350 (used, dGPU config)",
+      "release": "2018",
+      "idle_watts": {
+        "value": "~29–34 W idle (six-core i5-8500T + RX 560 dGPU config, 120 V wall — high because of the discrete GPU)",
+        "measured": true,
+        "method": "Wall meter (120 V)",
+        "source": {
+          "title": "Lenovo ThinkCentre M920x Tiny Review and Guide — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920x-tiny-review-and-guide/4/",
+          "date": "2020-12-06"
+        }
+      },
+      "ecc": {
+        "value": "No (consumer DDR4 SODIMM, non-ECC)",
+        "source": {
+          "title": "Lenovo ThinkCentre M920x Tiny Review and Guide — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920x-tiny-review-and-guide/",
+          "date": "2020-12-06"
+        }
+      },
+      "nic": {
+        "value": "Intel i219 1GbE (vPro)",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Lenovo ThinkCentre M920x Tiny Review and Guide — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920x-tiny-review-and-guide/",
+          "date": "2020-12-06"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB official / 64 GB unofficial (2× DDR4 SODIMM)",
+        "source": {
+          "title": "Lenovo ThinkCentre M920x Tiny Review and Guide — ServeTheHome",
+          "url": "https://www.servethehome.com/lenovo-thinkcentre-m920x-tiny-review-and-guide/",
+          "date": "2020-12-06"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "caution",
+        "verdict": "vPro Intel i219 NIC and a 64 GB unofficial RAM ceiling are attractive, but the M920x's discrete RX 560 GPU pushes idle to a high 29–34 W — a power-hungry choice versus a plain M920q for a 24/7 host."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "hp-elitedesk-800-g4-mini",
+      "name": "HP EliteDesk 800 G4 Mini",
+      "brand": "HP",
+      "cpu": "Intel Core i5-8500T (8th-gen T-series SKUs)",
+      "cores": "6C / 6T",
+      "form_factor": "1 L Mini",
+      "tier": "used-enterprise",
+      "price_band": "$130–220 (used)",
+      "release": "2018",
+      "idle_watts": {
+        "value": "~11–12 W idle (six-core config, 120 V wall)",
+        "measured": true,
+        "method": "Wall meter (120 V)",
+        "source": {
+          "title": "HP EliteDesk 800 G4 Mini TinyMiniMicro Guide and Review — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g4-mini-tinyminimicro-guide-review/3/",
+          "date": "2020-10-18"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Intel i219LM 1GbE (vPro/AMT)",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "HP EliteDesk 800 G4 Mini TinyMiniMicro Guide and Review — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g4-mini-tinyminimicro-guide-review/",
+          "date": "2020-10-18"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB official, 64 GB working (2× DDR4 SODIMM)",
+        "source": {
+          "title": "HP EliteDesk 800 G4 Mini TinyMiniMicro Guide and Review — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-800-g4-mini-tinyminimicro-guide-review/",
+          "date": "2020-10-18"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Six-core 8th-gen Intel idling at a wall-measured 11–12 W with a solid Intel i219LM NIC and dual M.2 slots makes a tidy, low-power Proxmox node."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "hp-prodesk-600-g4-mini",
+      "name": "HP ProDesk 600 G4 Mini",
+      "brand": "HP",
+      "cpu": "Intel Core 8th-gen (quad-core, T-series available)",
+      "cores": "4C",
+      "form_factor": "1 L Mini",
+      "tier": "used-enterprise",
+      "price_band": "$110–190 (used)",
+      "release": "2018",
+      "idle_watts": {
+        "value": "~12–16 W idle (quad-core config, 120 V wall)",
+        "measured": true,
+        "method": "Wall meter (120 V)",
+        "source": {
+          "title": "HP ProDesk 600 G4 Mini Review and Guide — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-prodesk-600-g4-mini-review-and-guide/3/",
+          "date": "2020-11-22"
+        }
+      },
+      "ecc": null,
+      "nic": null,
+      "ram_ceiling": null,
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Quad-core 8th-gen 1 L mini with a wall-measured 12–16 W idle — a slightly higher-draw, slightly cheaper alternative to the EliteDesk 800 G4 for a basic Proxmox node."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "medium"
+    },
+    {
+      "slug": "hp-elitedesk-705-g4-mini",
+      "name": "HP EliteDesk 705 G4 Mini",
+      "brand": "HP",
+      "cpu": "AMD Ryzen 3 PRO 2200GE (Vega 8 iGPU); Ryzen 5 PRO options",
+      "cores": "4C / 4T",
+      "form_factor": "1 L Mini",
+      "tier": "used-enterprise",
+      "price_band": "$100–170 (used)",
+      "release": "2018",
+      "idle_watts": {
+        "value": "~11–14 W idle (quad-core config, 120 V wall)",
+        "measured": true,
+        "method": "Wall meter (120 V)",
+        "source": {
+          "title": "HP EliteDesk 705 G4 Mini AMD Ryzen-based Project TinyMiniMicro — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-705-g4-mini-amd-ryzen-based-project-tinyminimicro/3/",
+          "date": "2020-09-13"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Realtek RTL8111 1GbE",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "HP EliteDesk 705 G4 Mini AMD Ryzen-based Project TinyMiniMicro — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-705-g4-mini-amd-ryzen-based-project-tinyminimicro/",
+          "date": "2020-09-13"
+        }
+      },
+      "ram_ceiling": {
+        "value": "16 GB as reviewed (2× DDR4 SODIMM)",
+        "source": {
+          "title": "HP EliteDesk 705 G4 Mini AMD Ryzen-based Project TinyMiniMicro — ServeTheHome",
+          "url": "https://www.servethehome.com/hp-elitedesk-705-g4-mini-amd-ryzen-based-project-tinyminimicro/",
+          "date": "2020-09-13"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "AMD Ryzen PRO 1 L mini idling at a wall-measured 11–14 W, but the Realtek RTL8111 NIC is a virtualization caution versus the Intel-NIC EliteDesk 800 G4."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "medium"
+    },
+    {
+      "slug": "odroid-h4-plus",
+      "name": "ODROID H4+",
+      "brand": "Hardkernel",
+      "cpu": "Intel N97 (Alder Lake-N)",
+      "cores": "4C / 4T",
+      "form_factor": "SBC / mini board",
+      "tier": "n100-new-wave",
+      "price_band": "$140–220",
+      "release": "2024",
+      "idle_watts": {
+        "value": "~8.3–8.4 W idle (fan off, in enclosure)",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "ODROID-H4 Plus review Part 2 — Intel N97 NAS Kit tested in Ubuntu 24.04 — CNX Software",
+          "url": "https://www.cnx-software.com/2024/05/26/odroid-h4-plus-review-intel-n97-nas-kit-fanless-sbc-ubuntu-24-04/",
+          "date": "2024-05-26"
+        }
+      },
+      "ecc": {
+        "value": "In-band ECC (IBECC) supported on Alder Lake-N, configurable in BIOS",
+        "source": {
+          "title": "ODROID-H4 Plus review Part 2 — CNX Software",
+          "url": "https://www.cnx-software.com/2024/05/26/odroid-h4-plus-review-intel-n97-nas-kit-fanless-sbc-ubuntu-24-04/",
+          "date": "2024-05-26"
+        }
+      },
+      "nic": {
+        "value": "2× Intel I226-V 2.5GbE",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "ODROID-H4 Plus review Part 2 — CNX Software",
+          "url": "https://www.cnx-software.com/2024/05/26/odroid-h4-plus-review-intel-n97-nas-kit-fanless-sbc-ubuntu-24-04/",
+          "date": "2024-05-26"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB DDR5-5600 SODIMM (single slot, tested)",
+        "source": {
+          "title": "ODROID-H4 Plus review Part 2 — CNX Software",
+          "url": "https://www.cnx-software.com/2024/05/26/odroid-h4-plus-review-intel-n97-nas-kit-fanless-sbc-ubuntu-24-04/",
+          "date": "2024-05-26"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "excellent",
+        "verdict": "N97 with dual Intel I226-V NICs and IBECC support idling around 8 W is a strong, virtualization-friendly Proxmox NAS/router board."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "asus-pn42",
+      "name": "ASUS ExpertCenter PN42",
+      "brand": "ASUS",
+      "cpu": "Intel N200 (Alder Lake-N)",
+      "cores": "4C / 4T",
+      "form_factor": "Fanless mini-PC",
+      "tier": "n100-new-wave",
+      "price_band": "$200–300 (barebone/configured)",
+      "release": "2023",
+      "idle_watts": {
+        "value": "~5–6 W idle",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "ASUS ExpertCenter PN42 Review — A Different Type of Fanless Mini PC — ServeTheHome",
+          "url": "https://www.servethehome.com/asus-expertcenter-pn42-review-a-different-type-of-fanless-mini-pc/4/",
+          "date": "2023-09-22"
+        }
+      },
+      "ecc": null,
+      "nic": null,
+      "ram_ceiling": null,
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Fanless N200 mini-PC idling at just 5–6 W per ServeTheHome makes a quiet, efficient low-power Proxmox host."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "fujitsu-futro-s920",
+      "name": "Fujitsu Futro S920",
+      "brand": "Fujitsu",
+      "cpu": "AMD GX-222GC (G-Series)",
+      "cores": "2C / 2T",
+      "form_factor": "Thin client",
+      "tier": "amd-mini",
+      "price_band": "$30–60 (used)",
+      "release": "2014",
+      "idle_watts": {
+        "value": "~7.8 W idle",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "Thin Clients as Home Servers: Dell Wyse 5060 and Fujitsu Futro S920 — weisser-zwerg.dev",
+          "url": "https://weisser-zwerg.dev/posts/dell-wyse-fujitsu-futro/",
+          "date": "2022-10-15"
+        }
+      },
+      "ecc": null,
+      "nic": null,
+      "ram_ceiling": {
+        "value": "8 GB DDR3 (upgraded from 4 GB by reviewer)",
+        "source": {
+          "title": "Thin Clients as Home Servers: Dell Wyse 5060 and Fujitsu Futro S920 — weisser-zwerg.dev",
+          "url": "https://weisser-zwerg.dev/posts/dell-wyse-fujitsu-futro/",
+          "date": "2022-10-15"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "A cheap used AMD GX dual-core thin client idling ~7.8 W; fine for a light Proxmox/Docker node but limited by 8 GB RAM and an aging 2-core SoC."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "dell-wyse-5060",
+      "name": "Dell Wyse 5060 Thin Client",
+      "brand": "Dell",
+      "cpu": "AMD GX-424CC (G-Series, quad-core)",
+      "cores": "4C / 4T",
+      "form_factor": "Thin client",
+      "tier": "amd-mini",
+      "price_band": "$30–60 (used)",
+      "release": "2016",
+      "idle_watts": {
+        "value": "~7.8 W idle",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "Thin Clients as Home Servers: Dell Wyse 5060 and Fujitsu Futro S920 — weisser-zwerg.dev",
+          "url": "https://weisser-zwerg.dev/posts/dell-wyse-fujitsu-futro/",
+          "date": "2022-10-15"
+        }
+      },
+      "ecc": null,
+      "nic": null,
+      "ram_ceiling": null,
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "Cheap used quad-core AMD GX thin client idling ~7.8 W — a marginally beefier sibling of the Futro S920 for a light always-on Docker/Proxmox node."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "beelink-eq13",
+      "name": "Beelink EQ13",
+      "brand": "Beelink",
+      "cpu": "Intel N200 (Alder Lake-N)",
+      "cores": "4C / 4T",
+      "form_factor": "Mini-PC",
+      "tier": "n100-new-wave",
+      "price_band": "$160–220",
+      "release": "2024",
+      "idle_watts": {
+        "value": "~10.1 W idle (Windows, M.2 SATA SSD, display on)",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "Review: Beelink EQ13 Mini-PC with Intel N200 and Dual LAN — number13.de",
+          "url": "https://en.number13.de/beelink-eq13-mini-pc-with-intel-n200-and-dual-lan-in-test-review/",
+          "date": "2024-06-25"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "2× Realtek RTL8111/8168 (dual LAN)",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Review: Beelink EQ13 Mini-PC with Intel N200 and Dual LAN — number13.de",
+          "url": "https://en.number13.de/beelink-eq13-mini-pc-with-intel-n200-and-dual-lan-in-test-review/",
+          "date": "2024-06-25"
+        }
+      },
+      "ram_ceiling": {
+        "value": "16 GB DDR4-3200 (single SODIMM)",
+        "source": {
+          "title": "Review: Beelink EQ13 Mini-PC with Intel N200 and Dual LAN — number13.de",
+          "url": "https://en.number13.de/beelink-eq13-mini-pc-with-intel-n200-and-dual-lan-in-test-review/",
+          "date": "2024-06-25"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Dual-LAN N200 mini-PC idling ~10 W; capable Proxmox/pfSense host, though the Realtek RTL8111 NICs warrant caution for heavy virtualized networking."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "beelink-ser8",
+      "name": "Beelink SER8",
+      "brand": "Beelink",
+      "cpu": "AMD Ryzen 7 8845HS",
+      "cores": "8C / 16T",
+      "form_factor": "0.6 L mini-PC",
+      "tier": "amd-mini",
+      "price_band": "$500–600",
+      "release": "2024",
+      "idle_watts": {
+        "value": "~7–10 W system idle (package 3.5–4.7 W)",
+        "measured": true,
+        "method": "Wall meter (package + system idle)",
+        "source": {
+          "title": "Beelink SER8 Review AMD Ryzen 7 8845HS Powered Mini PC — ServeTheHome",
+          "url": "https://www.servethehome.com/beelink-ser8-review-amd-ryzen-7-8845hs-powered-mini-pc/3/",
+          "date": "2024-08-12"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "2.5GbE LAN (chipset not independently confirmed)",
+        "chipset_rating": "unknown",
+        "source": {
+          "title": "Beelink SER8 Review AMD Ryzen 7 8845HS Powered Mini PC — ServeTheHome",
+          "url": "https://www.servethehome.com/beelink-ser8-review-amd-ryzen-7-8845hs-powered-mini-pc/",
+          "date": "2024-08-12"
+        }
+      },
+      "ram_ceiling": {
+        "value": "Dual DDR5-5600 SODIMM slots",
+        "source": {
+          "title": "Beelink SER8 Review AMD Ryzen 7 8845HS Powered Mini PC — ServeTheHome",
+          "url": "https://www.servethehome.com/beelink-ser8-review-amd-ryzen-7-8845hs-powered-mini-pc/",
+          "date": "2024-08-12"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Very low ~7–10 W idle on a Zen4 8845HS makes an efficient always-on Proxmox node, though the unnamed 2.5GbE chipset and unconfirmed ECC leave some homelab unknowns."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "minisforum-um690",
+      "name": "Minisforum UM690",
+      "brand": "Minisforum",
+      "cpu": "AMD Ryzen 9 6900HX",
+      "cores": "8C / 16T",
+      "form_factor": "0.6 L mini-PC",
+      "tier": "amd-mini",
+      "price_band": "$500–700",
+      "release": "2023",
+      "idle_watts": {
+        "value": "~8–10 W idle",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "Minisforum UM690 Review An AMD Ryzen 9 6900HX Mini PC — ServeTheHome",
+          "url": "https://www.servethehome.com/minisforum-um690-review-an-amd-ryzen-9-6900hx-mini-pc/4/",
+          "date": "2023-03-05"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Intel I225-V 2.5GbE",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Minisforum Venus Series UM690 desktop review — Notebookcheck",
+          "url": "https://www.notebookcheck.net/Minisforum-Venus-Series-UM690-desktop-review-small-office-PC-with-Ryzen-9-6900HX-and-USB4.689326.0.html",
+          "date": "2023-02-03"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR5-4800 SODIMM)",
+        "source": {
+          "title": "Minisforum Venus Series UM690 desktop review — Notebookcheck",
+          "url": "https://www.notebookcheck.net/Minisforum-Venus-Series-UM690-desktop-review-small-office-PC-with-Ryzen-9-6900HX-and-USB4.689326.0.html",
+          "date": "2023-02-03"
+        }
+      },
+      "passthrough": {
+        "value": "Proxmox install needs a GRUB edit (initcall_blacklist=sysfb_init) due to the Radeon 680M; iGPU passthrough reported working only with specific vBIOS files and vfio device IDs.",
+        "rating": "tricky",
+        "source": {
+          "title": "Have anyone successfully passthroughed the iGPU AMD Radeon 680M to VM? — Proxmox forum",
+          "url": "https://forum.proxmox.com/threads/have-anyone-susscesfully-passthroughed-the-igpu-amd-radeon-680m-to-vm.119178/",
+          "date": "2023"
+        }
+      },
+      "amd_reset_bug": {
+        "value": "Radeon 680M (Rembrandt RDNA2) is subject to the AMD GPU reset bug — the card can only be used once per host power-on; the vendor-reset DKMS module is the standard workaround.",
+        "source": {
+          "title": "Working around the AMD GPU Reset bug on Proxmox using vendor-reset — Nicholas Sherlock",
+          "url": "https://www.nicksherlock.com/2020/11/working-around-the-amd-gpu-reset-bug-on-proxmox/",
+          "date": "2020-11-22"
+        }
+      },
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "~8–10 W idle with a solid Intel i225-V 2.5GbE makes a capable Proxmox node, but 680M iGPU passthrough is tricky (GRUB workaround) and hits the AMD reset bug needing vendor-reset."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "beelink-ser5-pro",
+      "name": "Beelink SER5 Pro",
+      "brand": "Beelink",
+      "cpu": "AMD Ryzen 7 5800H",
+      "cores": "8C / 16T",
+      "form_factor": "0.6 L mini-PC",
+      "tier": "amd-mini",
+      "price_band": "$300–400",
+      "release": "2023",
+      "idle_watts": {
+        "value": "~5.3–8.2 W idle",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "Beelink SER5 Pro 5800H review — Basic Tutorials",
+          "url": "https://basic-tutorials.com/reviews/pc-laptop-review/beelink-ser5-pro-5800h/",
+          "date": "2023-04-25"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Gigabit Ethernet (1 GbE)",
+        "chipset_rating": "unknown",
+        "source": {
+          "title": "Beelink SER5 Pro 5800H review — Basic Tutorials",
+          "url": "https://basic-tutorials.com/reviews/pc-laptop-review/beelink-ser5-pro-5800h/",
+          "date": "2023-04-25"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4-3200 SODIMM)",
+        "source": {
+          "title": "Beelink SER5 Pro 5800H review — Basic Tutorials",
+          "url": "https://basic-tutorials.com/reviews/pc-laptop-review/beelink-ser5-pro-5800h/",
+          "date": "2023-04-25"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Cheap, very efficient ~5–8 W idle Zen3 box for a lightweight Proxmox node, but only 1GbE networking limits it for storage/VLAN-heavy homelab use."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "minisforum-ms-a2",
+      "name": "Minisforum MS-A2",
+      "brand": "Minisforum",
+      "cpu": "AMD Ryzen 9 9955HX",
+      "cores": "16C / 32T",
+      "form_factor": "Virtualization SFF (~2 L)",
+      "tier": "virt-sff",
+      "price_band": "$700–900 (barebone)",
+      "release": "2025",
+      "idle_watts": {
+        "value": "~25 W idle (far higher than the small APU boxes)",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "Minisforum MS-A2 Review An Almost Perfect Homelab System — ServeTheHome",
+          "url": "https://www.servethehome.com/minisforum-ms-a2-review-an-almost-perfect-amd-ryzen-intel-10gbe-homelab-system/4/",
+          "date": "2025-05-30"
+        }
+      },
+      "ecc": {
+        "value": "No full ECC support (128 GB non-ECC tested working; 96 GB ECC only 'somewhat working')",
+        "source": {
+          "title": "Minisforum MS-A2 Review An Almost Perfect Homelab System — ServeTheHome",
+          "url": "https://www.servethehome.com/minisforum-ms-a2-review-an-almost-perfect-amd-ryzen-intel-10gbe-homelab-system/",
+          "date": "2025-05-30"
+        }
+      },
+      "nic": {
+        "value": "2× SFP+ 10GbE (Intel X710) + 2× 2.5GbE (Intel i226-V & Realtek RTL8125)",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "Minisforum MS-A2 Review An Almost Perfect Homelab System — ServeTheHome",
+          "url": "https://www.servethehome.com/minisforum-ms-a2-review-an-almost-perfect-amd-ryzen-intel-10gbe-homelab-system/",
+          "date": "2025-05-30"
+        }
+      },
+      "ram_ceiling": {
+        "value": "128 GB non-ECC tested working (above Minisforum's 96 GB official spec)",
+        "source": {
+          "title": "Minisforum MS-A2 Review An Almost Perfect Homelab System — ServeTheHome",
+          "url": "https://www.servethehome.com/minisforum-ms-a2-review-an-almost-perfect-amd-ryzen-intel-10gbe-homelab-system/",
+          "date": "2025-05-30"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "A powerful 16-core virt SFF with dual Intel X710 10GbE and i226 2.5GbE — near-ideal for a Proxmox cluster, though ~25 W idle is far higher than the small APU boxes and ECC is only partially supported."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "minisforum-ms-a1",
+      "name": "Minisforum MS-A1",
+      "brand": "Minisforum",
+      "cpu": "AMD Ryzen 7 8700G (AM5 socket, swappable)",
+      "cores": "8C / 16T",
+      "form_factor": "Virtualization SFF (~1.8 L)",
+      "tier": "virt-sff",
+      "price_band": "$400–600 (barebone)",
+      "release": "2024",
+      "idle_watts": {
+        "value": "~11.2 W idle (Windows)",
+        "measured": true,
+        "method": "Wall meter (Windows idle)",
+        "source": {
+          "title": "Minisforum MS-A1 Mini-PC Review — Barebone with AM5 desktop socket and a Ryzen 7 8700G — igor'sLAB",
+          "url": "https://www.igorslab.de/en/minisforum-ms-a1-mini-pc-im-test/6/",
+          "date": "2024-10-18"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Dual 2.5GbE (Realtek RTL8125)",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Minisforum MS-A1 Review as Home Server — VirtualizationHowto",
+          "url": "https://www.virtualizationhowto.com/2024/08/minisforum-ms-a1-review-as-home-server/",
+          "date": "2024-08-09"
+        }
+      },
+      "ram_ceiling": {
+        "value": "Up to 96 GB DDR5-5200 (2× SODIMM)",
+        "source": {
+          "title": "Minisforum MS-A1 Review as Home Server — VirtualizationHowto",
+          "url": "https://www.virtualizationhowto.com/2024/08/minisforum-ms-a1-review-as-home-server/",
+          "date": "2024-08-09"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Socketed AM5 SFF with ~11 W idle and a 96 GB DDR5 ceiling makes a strong single-host Proxmox box, though the dual Realtek 2.5GbE NICs need driver care under some hypervisors."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "aoostar-r7",
+      "name": "Aoostar R7",
+      "brand": "Aoostar",
+      "cpu": "AMD Ryzen 7 5700U",
+      "cores": "8C / 16T",
+      "form_factor": "2-bay NAS mini-PC",
+      "tier": "amd-mini",
+      "price_band": "$300–400 (barebone)",
+      "release": "2024",
+      "idle_watts": {
+        "value": "~7.3 W idle (Windows 11, latest drivers; balloons to 20 W+ on immature drivers)",
+        "measured": true,
+        "method": "Wall meter (Windows 11, latest drivers)",
+        "source": {
+          "title": "Aoostar R7 Mini-PC in test — a NAS with the 5700U — igor'sLAB",
+          "url": "https://www.igorslab.de/en/aoostar-r7-mini-pc-im-test/7/",
+          "date": "2024-07-23"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Dual 2.5GbE (Realtek)",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Aoostar R7 Mini-PC in test — igor'sLAB",
+          "url": "https://www.igorslab.de/en/aoostar-r7-mini-pc-im-test/7/",
+          "date": "2024-07-23"
+        }
+      },
+      "ram_ceiling": {
+        "value": "32 GB DDR4-3200 (SODIMM)",
+        "source": {
+          "title": "Aoostar R7 Mini-PC in test — igor'sLAB",
+          "url": "https://www.igorslab.de/en/aoostar-r7-mini-pc-im-test/7/",
+          "date": "2024-07-23"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Cheap 2-bay AMD NAS that idles around 7 W under Windows with proper drivers, but the Realtek 2.5GbE was flagged as problematic and idle balloons under immature OSes — verify your hypervisor's driver support."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "asrock-deskmini-x300",
+      "name": "ASRock DeskMini X300",
+      "brand": "ASRock",
+      "cpu": "AMD Ryzen 7 5700G (AM4 socket)",
+      "cores": "8C / 16T",
+      "form_factor": "STX SFF (~1.92 L)",
+      "tier": "amd-mini",
+      "price_band": "$150–200 (barebone)",
+      "release": "2021",
+      "idle_watts": {
+        "value": "~14 W idle (near-maxed 5700G config)",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "ASRock DeskMini X300: the future form factor of desktop PCs? — ounapuu.ee",
+          "url": "https://ounapuu.ee/posts/2022/01/17/asrock-x300-future-of-desktops/",
+          "date": "2022-01-17"
+        }
+      },
+      "ecc": null,
+      "nic": null,
+      "ram_ceiling": {
+        "value": "64 GB DDR4-3200 (2× 16 GB tested)",
+        "source": {
+          "title": "ASRock DeskMini X300: the future form factor of desktop PCs? — ounapuu.ee",
+          "url": "https://ounapuu.ee/posts/2022/01/17/asrock-x300-future-of-desktops/",
+          "date": "2022-01-17"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Inexpensive socketed AM4 STX box idling around 14 W with a maxed kit; a proven low-cost single-NIC Proxmox node for users who don't need dual networking."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "intel-nuc-11-pro",
+      "name": "Intel NUC 11 Pro",
+      "brand": "Intel",
+      "cpu": "Intel Core i5-1135G7 (Tiger Lake)",
+      "cores": "4C / 8T",
+      "form_factor": "0.5 L NUC",
+      "tier": "intel-nuc",
+      "price_band": "$250–400",
+      "release": "2021",
+      "idle_watts": {
+        "value": "~11 W idle",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "Intel NUC 11 Pro Review Tiger Canyon NUC11TNKi5 — ServeTheHome",
+          "url": "https://www.servethehome.com/intel-nuc-11-pro-review-tiger-canyon-nuc11tnki5/3/",
+          "date": "2021-03-27"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "Intel i225-LM 2.5GbE",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Intel NUC 11 Pro Review Tiger Canyon NUC11TNKi5 — ServeTheHome",
+          "url": "https://www.servethehome.com/intel-nuc-11-pro-review-tiger-canyon-nuc11tnki5/",
+          "date": "2021-03-27"
+        }
+      },
+      "ram_ceiling": {
+        "value": "64 GB (2× DDR4-3200 SODIMM)",
+        "source": {
+          "title": "Intel NUC 11 Pro Review Tiger Canyon NUC11TNKi5 — ServeTheHome",
+          "url": "https://www.servethehome.com/intel-nuc-11-pro-review-tiger-canyon-nuc11tnki5/",
+          "date": "2021-03-27"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Efficient 4C/8T Tiger Lake NUC with ~11 W idle and a 64 GB DDR4 ceiling makes a solid small Proxmox node, though the i225-LM NIC warrants the usual i225 caution."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "cwwk-n5105-4x-i225",
+      "name": "CWWK / Topton N5105 4× 2.5GbE Firewall",
+      "brand": "CWWK / Topton",
+      "cpu": "Intel Pentium Silver N5105 (Jasper Lake)",
+      "cores": "4C / 4T",
+      "form_factor": "Fanless 4-port router board",
+      "tier": "router-board",
+      "price_band": "$150–250",
+      "release": "2022",
+      "idle_watts": {
+        "value": "~6.4–6.7 W idle (with a quality PSU)",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "Fanless 4x 2.5GbE Intel N5105 i225-V Firewall Tested — ServeTheHome",
+          "url": "https://www.servethehome.com/fanless-4x-2-5gbe-intel-n5105-i225-v-firewall-tested/3/",
+          "date": "2022-11-27"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "4× Intel i225-V 2.5GbE",
+        "chipset_rating": "caution",
+        "source": {
+          "title": "Fanless 4x 2.5GbE Intel N5105 i225-V Firewall Tested — ServeTheHome",
+          "url": "https://www.servethehome.com/fanless-4x-2-5gbe-intel-n5105-i225-v-firewall-tested/3/",
+          "date": "2022-11-27"
+        }
+      },
+      "ram_ceiling": null,
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "good",
+        "verdict": "Sub-7 W fanless 4×2.5GbE board is an excellent low-power firewall/OPNsense host; the i225-V NICs carry the known i225 caution and the N5105 limits it to light virtualization."
+      },
+      "last_verified": "2026-06-02",
+      "confidence": "high"
+    },
+    {
+      "slug": "gmktec-nucbox-g9",
+      "name": "GMKtec NucBox G9",
+      "brand": "GMKtec",
+      "cpu": "Intel N150 (Twin Lake)",
+      "cores": "4C / 4T",
+      "form_factor": "4-bay M.2 NAS mini-PC",
+      "tier": "n100-new-wave",
+      "price_band": "$200–300",
+      "release": "2025",
+      "idle_watts": {
+        "value": "~14.4 W idle",
+        "measured": true,
+        "method": "Wall meter",
+        "source": {
+          "title": "GMKtec NucBox G9 Review: a tiny NAS with four M.2 SSDs and dual 2.5 GbE — Liliputing",
+          "url": "https://liliputing.com/gmktec-nucbox-g9-review-this-tiny-nas-supports-four-m-2-ssds-and-dual-2-5-gbe-lan-connections/",
+          "date": "2025-04-05"
+        }
+      },
+      "ecc": null,
+      "nic": {
+        "value": "2× Intel i226-V 2.5GbE",
+        "chipset_rating": "solid",
+        "source": {
+          "title": "GMKtec NucBox G9 Review — Liliputing",
+          "url": "https://liliputing.com/gmktec-nucbox-g9-review-this-tiny-nas-supports-four-m-2-ssds-and-dual-2-5-gbe-lan-connections/",
+          "date": "2025-04-05"
+        }
+      },
+      "ram_ceiling": {
+        "value": "12 GB LPDDR5-4800 (soldered)",
+        "source": {
+          "title": "GMKtec NucBox G9 Review — Liliputing",
+          "url": "https://liliputing.com/gmktec-nucbox-g9-review-this-tiny-nas-supports-four-m-2-ssds-and-dual-2-5-gbe-lan-connections/",
+          "date": "2025-04-05"
+        }
+      },
+      "passthrough": null,
+      "amd_reset_bug": null,
+      "proxmox_fit": {
+        "rating": "ok",
+        "verdict": "First N150 4×M.2 NAS box with dual i226-V (solid) NICs idles ~14 W; soldered 12 GB LPDDR5 caps it, so it suits a lightweight NAS/Proxmox-backup node more than a heavy VM host."
+      },
       "last_verified": "2026-06-02",
       "confidence": "high"
     }
